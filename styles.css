@@ -385,3 +385,10 @@ button:disabled {
 .report-controls [hidden]{display:none!important}.report-controls label{min-width:130px}.report-chart{display:grid;gap:8px;margin:12px 0 22px}.report-bar{display:grid;grid-template-columns:minmax(100px,1fr) 2fr auto;gap:10px;align-items:center}.report-bar>div{background:#e5edf5;border-radius:4px;height:16px;overflow:hidden}.report-bar i{display:block;height:100%;background:#3579ad}.report-bar span{overflow-wrap:anywhere}.report-bar strong{font-size:13px}
 
 .barcode-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.barcode-row input{flex:1;min-width:120px}.barcode-row button{white-space:nowrap}.barcode-dialog{width:min(92vw,480px);max-height:90vh;overflow:auto}.barcode-dialog video{display:block;width:100%;max-height:50vh;background:#111;border-radius:8px;object-fit:contain}.barcode-dialog::backdrop{background:rgba(0,0,0,.65)}
+
+/* Scanner 1.5.2 */
+.barcode-dialog .scan-preview{position:relative;background:#111;border-radius:8px;overflow:hidden;margin:12px 0}
+.barcode-dialog .scan-guide{position:absolute;left:8%;right:8%;top:32%;bottom:32%;border:2px solid white;border-radius:8px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.22)}
+.barcode-dialog .scan-guide::after{content:'';position:absolute;left:4%;right:4%;top:50%;height:1px;background:#ef4444}
+.barcode-dialog.scan-found .scan-guide{border-color:#22c55e}.barcode-dialog.scan-found .scan-guide::after{background:#22c55e}
+.barcode-dialog .scan-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.barcode-dialog [hidden]{display:none!important}.barcode-dialog .scan-camera{width:100%;max-width:100%}.barcode-dialog .scan-zoom input{width:140px}.barcode-dialog .scan-cancel{margin-top:8px}
