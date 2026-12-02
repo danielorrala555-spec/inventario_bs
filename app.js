@@ -26,7 +26,7 @@ function product(id){
  <label>Proveedor<input name="supplier" value="${esc(p?.supplier)}"></label>
  <label>Stock mínimo<input name="minStock" type="number" min="0" step="1" value="${esc(p?.minStock)}" placeholder="5 por defecto"></label>
  <label class="wide">Descripción<textarea name="description">${esc(p?.description)}</textarea></label>
- <div class="wide"><label>Fotografía<input id="photoFile" type="file" accept="image/*"></label><img id="preview" class="preview" alt="Vista previa"><button type="button" id="removePhoto">Quitar foto</button></div></div>
+ <div class="wide"><label>Fotografía</label><div class="photo-actions"><button type="button" id="takePhoto">📷 Tomar foto</button><label class="photo-upload">Subir imagen<input id="photoFile" type="file" accept="image/*"></label></div><img id="preview" class="preview" alt="Vista previa"><button type="button" id="removePhoto">Quitar foto</button></div></div>
  <p id="error" role="alert"></p><div class="toolbar"><button type="button" id="cancel">Cancelar</button><button class="green" id="saveProduct">Guardar producto</button></div>`;
  const preview=()=>{ $('preview').hidden=!photo; $('preview').src=photo; $('removePhoto').hidden=!photo; };
  preview();
@@ -38,6 +38,7 @@ function product(id){
  $('cancel').onclick=close;
  modal.oncancel=e=>{e.preventDefault();close()};
  $('removePhoto').onclick=()=>{photo='';dirty=true;$('photoFile').value='';preview()};
+ $('takePhoto').onclick=()=>{if(loading)return;captureProductPhoto(result=>{if(!modal.open||!$('photoFile'))return;photo=result;dirty=true;$('photoFile').value='';preview();$('error').textContent=''})};
  $('photoFile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  loading=true;$('saveProduct').disabled=true;
