@@ -83,7 +83,7 @@ header {
     position: sticky;
     top: 0;
     background: white;
-    padding: 16px 28px;
+    padding: 6px 28px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -863,4 +863,206 @@ button:disabled {
 
 .product-camera [hidden] {
     display: none !important
+}
+
+/* Alertas de stock y consulta de códigos duplicados */
+.stock-alert-item,
+.dashboard-view .panel p.stock-alert-item {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.stock-low-row td,
+.stock-low-row td.low {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+#barcodeNotice {
+    color: #b91c1c;
+}
+
+.duplicate-product-dialog {
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.duplicate-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.duplicate-fields dt {
+    font-weight: 600;
+}
+
+.duplicate-fields dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Inventario 2.3: filtros y selector de clientes */
+.product-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px
+}
+
+.product-filters #search {
+    flex: 1 1 180px;
+    min-width: 0
+}
+
+.product-filters #productCategory {
+    max-width: 100%;
+    min-width: 0;
+    flex: 0 1 190px
+}
+
+.product-filters #lowFilter {
+    color: #b91c1c;
+    border: 1px solid #efb4b4;
+    white-space: nowrap
+}
+
+.product-filters #lowFilter[aria-pressed="true"] {
+    background: #b91c1c;
+    color: white;
+    border-color: #b91c1c
+}
+
+.product-filters #clearProductFilters {
+    font-size: .85rem
+}
+
+.sale-client-line {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.sale-client-line input {
+    flex: 1;
+    min-width: 0
+}
+
+.sale-client-results {
+    max-height: 260px;
+    overflow: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 4px
+}
+
+.sale-client-results .client-choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 0;
+    padding: 8px 12px;
+    background: transparent;
+    color: inherit
+}
+
+.sale-client-results .client-choice:hover,
+.sale-client-results .client-choice:focus-visible {
+    background: #e2e8f0;
+    color: #172033
+}
+
+.client-choice small {
+    display: block;
+    font-size: .78rem;
+    opacity: .8
+}
+
+@media(max-width:600px) {
+    .product-filters #search {
+        flex-basis: 100%
+    }
+
+    .product-filters #productCategory {
+        flex: 1 1 140px
+    }
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+    align-items: start
+}
+
+.settings-grid .panel {
+    min-width: 0
+}
+
+.settings-grid form {
+    display: grid;
+    gap: 10px
+}
+
+.settings-grid form button {
+    justify-self: start
+}
+
+.settings-grid label {
+    display: grid;
+    gap: 5px
+}
+
+.settings-logo {
+    max-width: 140px;
+    max-height: 90px;
+    object-fit: contain
+}
+
+.header-logo {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    margin-right: 8px
+}
+
+.settings-categories>div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd
+}
+
+.settings-categories span {
+    flex: 1;
+    overflow-wrap: anywhere
+}
+
+#settingsMessage {
+    font-weight: 600
+}
+
+.settings-grid [hidden],
+.header-logo[hidden] {
+    display: none !important
+}
+
+/* Evitar desbordamientos en los formularios de configuración. */
+.settings-grid form,
+.settings-grid label {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.settings-grid input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box
 }
